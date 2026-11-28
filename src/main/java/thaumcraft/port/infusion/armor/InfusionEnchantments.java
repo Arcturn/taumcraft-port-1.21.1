@@ -31,7 +31,9 @@ public final class InfusionEnchantments {
     public static final TagKey<Block> ORES=TagKey.create(Registries.BLOCK,ResourceLocation.parse("c:ores"));
     private static final DeferredRegister<EntityType<?>> ENTITIES=DeferredRegister.create(Registries.ENTITY_TYPE,"thaumcraft");
     public static final java.util.function.Supplier<EntityType<FollowingItemEntity>> FOLLOWING_ITEM=ENTITIES.register("following_item",()->EntityType.Builder.<FollowingItemEntity>of(FollowingItemEntity::new,MobCategory.MISC).sized(.25f,.25f).clientTrackingRange(6).updateInterval(1).build("thaumcraft:following_item"));
-    public static final DeferredBlock<AirBlock> GLIMMER=PortContent.BLOCKS.register("effect_glimmer",()->new AirBlock(BlockBehaviour.Properties.of().noCollission().replaceable().air().noLootTable().strength(999).lightLevel(s->15)));
+    public static final DeferredBlock<AirBlock> GLIMMER=PortContent.BLOCKS.register("effect_glimmer",()->new AirBlock(BlockBehaviour.Properties.of().noCollission().replaceable().air().noLootTable().strength(1.5f,199.8f).lightLevel(s->15)){
+        @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level,BlockPos pos,BlockState state){return ItemStack.EMPTY;}
+    });
     private static final Map<ServerPlayer,Direction> FACES=new WeakHashMap<>();
     private static final Set<UUID> BREAKING=new HashSet<>(), BURROWING=new HashSet<>();
     private record Pending(BlockPos pos,ServerPlayer player,boolean destructive,boolean light,Direction face){}

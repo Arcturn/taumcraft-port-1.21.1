@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "K  ",
+    "KK ",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "thaumcraft:plank_silverwood"
+    }
+  },
+  "result": {
+    "id": "thaumcraft:stairs_silverwood",
+    "count": 4
+  }
+}

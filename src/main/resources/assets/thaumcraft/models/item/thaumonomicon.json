@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "thaumcraft:item/thaumonomicon"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumcraft:cheat_sheet": 1
+      },
+      "model": "thaumcraft:item/thaumonomicon_cheat"
+    }
+  ]
 }

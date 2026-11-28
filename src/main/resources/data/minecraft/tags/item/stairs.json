@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "thaumcraft:stairs_greatwood",
+    "thaumcraft:stairs_silverwood",
+    "thaumcraft:stairs_arcane",
+    "thaumcraft:stairs_arcane_brick",
+    "thaumcraft:stairs_ancient"
+  ]
+}

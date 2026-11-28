@@ -67,6 +67,10 @@ public final class ThaumcraftPort {
         thaumcraft.port.artifice.siphon.VoidSiphonContent.register(modBus);
         thaumcraft.port.artifice.collapser.CollapserContent.register(modBus);
         thaumcraft.port.golem.GolemContent.register(modBus);
+        thaumcraft.port.building.StairContent.register();
+        thaumcraft.port.world.ancient.AncientBlocks.register();
+        thaumcraft.port.service.ServiceContent.register();
+        thaumcraft.port.service.ServiceSpawnEggs.register();
         PortContent.register(modBus);
         thaumcraft.port.research.ResearchAdvancements.register(modBus);
         modBus.addListener(PortNetwork::register);

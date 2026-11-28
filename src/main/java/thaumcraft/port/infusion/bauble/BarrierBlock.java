@@ -16,6 +16,7 @@ public final class BarrierBlock extends Block {
         BlockPos base=pos.below();if(!level.getBlockState(base).is(InfusionBaubles.PAVING_STONE_BARRIER.get()))base=base.below();
         return level.getBlockState(base).is(InfusionBaubles.PAVING_STONE_BARRIER.get())&&(!(level instanceof Level world)||!world.hasNeighborSignal(base));
     }
+    @Override public net.minecraft.world.item.ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state){return net.minecraft.world.item.ItemStack.EMPTY;}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.INVISIBLE;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.empty();}
     @Override protected VoxelShape getCollisionShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){

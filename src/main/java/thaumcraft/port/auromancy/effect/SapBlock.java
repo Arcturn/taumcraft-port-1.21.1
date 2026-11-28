@@ -16,6 +16,7 @@ import net.minecraft.world.phys.shapes.*;
 public final class SapBlock extends Block {
     public static final TagKey<EntityType<?>> ELDRITCH=TagKey.create(Registries.ENTITY_TYPE,ResourceLocation.parse("thaumcraft:eldritch_mobs"));
     public SapBlock(Properties properties){super(properties);}
+    @Override public net.minecraft.world.item.ItemStack getCloneItemStack(LevelReader level,BlockPos pos,BlockState state){return net.minecraft.world.item.ItemStack.EMPTY;}
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.INVISIBLE;}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext context){return Shapes.empty();}
     @Override protected void entityInside(BlockState state,Level level,BlockPos pos,Entity entity) {

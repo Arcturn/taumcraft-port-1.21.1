@@ -34,7 +34,7 @@ public final class WorldContent {
         for(String wood:List.of("greatwood","silverwood")) {
             add("log_"+wood,()->new MagicLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
             add("leaves_"+wood,()->new MagicLeavesBlock(wood.equals("silverwood"),BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
-            add("plank_"+wood,()->new MagicLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS),false));
+            add("plank_"+wood,()->new MagicLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2,2),false));
             var key=ResourceKey.create(Registries.CONFIGURED_FEATURE,id(wood+"_sapling"));
             var grower=new TreeGrower("thaumcraft:"+wood,wood.equals("greatwood")?Optional.of(key):Optional.empty(),wood.equals("silverwood")?Optional.of(key):Optional.empty(),Optional.empty());
             add("sapling_"+wood,()->new MagicSaplingBlock(grower,BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));

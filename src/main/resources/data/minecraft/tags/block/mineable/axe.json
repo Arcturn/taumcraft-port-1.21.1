@@ -24,6 +24,8 @@
     "thaumcraft:banner_red",
     "thaumcraft:banner_black",
     "#thaumcraft:crafting/axe",
-    "thaumcraft:taint_log"
+    "thaumcraft:taint_log",
+    "thaumcraft:stairs_greatwood",
+    "thaumcraft:stairs_silverwood"
   ]
 }

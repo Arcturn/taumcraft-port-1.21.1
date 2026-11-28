@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "K  ",
+    "KK ",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "thaumcraft:arcane_brick"
+    }
+  },
+  "result": {
+    "id": "thaumcraft:stairs_arcane_brick",
+    "count": 4
+  }
+}

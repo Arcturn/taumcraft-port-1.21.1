@@ -49,6 +49,13 @@
     "thaumcraft:placeholder_bars",
     "thaumcraft:placeholder_anvil",
     "thaumcraft:placeholder_cauldron",
-    "thaumcraft:placeholder_table"
+    "thaumcraft:placeholder_table",
+    "thaumcraft:stone_ancient_tile",
+    "thaumcraft:stone_ancient_rock",
+    "thaumcraft:stone_ancient_glyphed",
+    "thaumcraft:stone_ancient_doorway",
+    "thaumcraft:stairs_arcane",
+    "thaumcraft:stairs_arcane_brick",
+    "thaumcraft:stairs_ancient"
   ]
 }

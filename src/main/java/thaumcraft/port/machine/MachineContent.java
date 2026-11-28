@@ -37,7 +37,7 @@ public final class MachineContent {
         PortContent.ITEMS.registerSimpleItem("tallow");
         PortContent.ITEMS.registerItem("alumentum",thaumcraft.port.content.AlumentumItem::new);
         for(String name:java.util.List.of("arcane_stone","arcane_brick")){
-            var block=PortContent.BLOCKS.registerSimpleBlock(name,BlockBehaviour.Properties.ofFullCopy(Blocks.STONE));
+            var block=PortContent.BLOCKS.registerSimpleBlock(name,BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2,6));
             PortContent.ITEMS.registerSimpleBlockItem(name,block);
         }
     }

@@ -27,7 +27,7 @@ public final class StructureContent {
     public static final DeferredBlock<PillarBlock> PILLAR_ARCANE = pillar("pillar_arcane");
     public static final DeferredBlock<PillarBlock> PILLAR_ANCIENT = pillar("pillar_ancient");
     public static final DeferredBlock<PillarBlock> PILLAR_ELDRITCH = pillar("pillar_eldritch");
-    public static final DeferredBlock<Block> STONE_ANCIENT = PortContent.BLOCKS.registerSimpleBlock("stone_ancient", stone().requiresCorrectToolForDrops().strength(2, 10));
+    public static final DeferredBlock<Block> STONE_ANCIENT = PortContent.BLOCKS.registerSimpleBlock("stone_ancient", stone().requiresCorrectToolForDrops().strength(2, 6));
     public static final DeferredBlock<Block> STONE_ELDRITCH_TILE = PortContent.BLOCKS.registerSimpleBlock("stone_eldritch_tile", stone().requiresCorrectToolForDrops().strength(15, 1000));
     public static final DeferredBlock<SlabBlock> SLAB_ARCANE_STONE = slab("slab_arcane_stone");
     public static final DeferredBlock<SlabBlock> SLAB_ARCANE_BRICK = slab("slab_arcane_brick");

@@ -121,5 +121,31 @@
     "auram": 5,
     "bestia": 5,
     "vitium": 10
+  },
+  "item:thaumcraft:stone_ancient_tile": {
+    "terra": 5,
+    "alienis": 5
+  },
+  "item:thaumcraft:stone_ancient_rock": {
+    "terra": 5,
+    "alienis": 5
+  },
+  "item:thaumcraft:stone_ancient_doorway": {
+    "metallum": 5,
+    "alienis": 5,
+    "vinculum": 5
+  },
+  "item:thaumcraft:stone_ancient_glyphed": {
+    "metallum": 5,
+    "alienis": 5,
+    "cognitio": 5
+  },
+  "item:thaumcraft:stone_ancient": {
+    "terra": 5,
+    "alienis": 5
+  },
+  "item:thaumcraft:stone_eldritch_tile": {
+    "terra": 5,
+    "alienis": 5
   }
 }

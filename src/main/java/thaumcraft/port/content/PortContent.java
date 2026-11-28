@@ -106,8 +106,14 @@ public final class PortContent {
                                 && !(entry.get() instanceof ResearchDisplayItem)
                                 && !(entry.get() instanceof thaumcraft.port.golem.item.GolemPlacerItem)
                                 && !entry.getId().getPath().equals("infernal_furnace")
-                                && !entry.getId().getPath().equals("golem_builder")) output.accept(entry.get());
+                                && !entry.getId().getPath().equals("golem_builder")
+                                && !entry.getId().getPath().equals("thaumatorium")
+                                && !entry.getId().getPath().equals("thaumatorium_top")
+                                && !entry.getId().getPath().equals("hole")
+                                && !entry.getId().getPath().equals("barrier")
+                                && !entry.getId().getPath().startsWith("placeholder_")) output.accept(entry.get());
                     });
+                    if(thaumcraft.port.world.WorldConfig.ALLOW_CHEAT_SHEET.get()) output.accept(ThaumonomiconItem.cheatStack());
                     for (Aspect aspect : Aspect.values()) output.accept(CrystalItem.stack(aspect));
                     for(int kind=1;kind<13;kind++)output.accept(CelestialNotesItem.stack(kind));
                     for (Aspect aspect : Aspect.values()) output.accept(thaumcraft.port.essentia.EssentiaItem.phial(aspect));

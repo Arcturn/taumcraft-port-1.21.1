@@ -43,6 +43,7 @@ public final class ScanDiscoveries {
             add(prefix+"thaumcraft:stone_ancient","!ORBLOCK1");
             add(prefix+"thaumcraft:stone_ancient_tile","!ORBLOCK1");
             add(prefix+"thaumcraft:stone_eldritch_tile","!ORBLOCK2");
+            add(prefix+"thaumcraft:stone_ancient_glyphed","!ORBLOCK3");
         }
     }
     public static Set<String> subjectFlags(String subject) {

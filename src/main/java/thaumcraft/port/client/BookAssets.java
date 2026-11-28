@@ -70,7 +70,7 @@ public final class BookAssets {
                 }
             }
         }
-        if(source.contains("enchanted_placeholder")){var book=new ItemStack(Items.ENCHANTED_BOOK);book.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true);return book;}
+        if(source.contains("enchanted_placeholder"))return new ItemStack(thaumcraft.port.service.ServiceContent.ENCHANTED_PLACEHOLDER.get());
         if(source.startsWith("minecraft:potion;")&&source.contains("Potion:")){
             var match=java.util.regex.Pattern.compile("Potion:\"([^\"]+)\"").matcher(source);if(match.find()){var holder=BuiltInRegistries.POTION.getHolder(ResourceLocation.parse(match.group(1)));if(holder.isPresent()){var potion=new ItemStack(Items.POTION);potion.set(net.minecraft.core.component.DataComponents.POTION_CONTENTS,new net.minecraft.world.item.alchemy.PotionContents(holder.get()));return potion;}}
         }

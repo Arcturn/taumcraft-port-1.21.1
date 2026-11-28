@@ -6,6 +6,11 @@
     "thaumcraft:stone_ancient",
     "thaumcraft:stone_eldritch_tile",
     "thaumcraft:matrix_cost",
-    "thaumcraft:matrix_speed"
+    "thaumcraft:matrix_speed",
+    "thaumcraft:stone_ancient_tile",
+    "thaumcraft:stone_ancient_rock",
+    "thaumcraft:stone_ancient_glyphed",
+    "thaumcraft:stone_ancient_doorway",
+    "thaumcraft:empty"
   ]
 }

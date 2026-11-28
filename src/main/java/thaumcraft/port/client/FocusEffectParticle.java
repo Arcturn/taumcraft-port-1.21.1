@@ -46,6 +46,9 @@ public final class FocusEffectParticle extends TextureSheetParticle {
     public static FocusEffectParticle sapSpark(ClientLevel level,Vec3 point,float size,float red,float blue) {
         var p=new FocusEffectParticle(level,point,Vec3.ZERO);p.lifetime=5+level.random.nextInt(5);p.colour(red,0,blue);p.grid=16;p.firstFrame=8+level.random.nextInt(3)*16;p.frames=8;p.scaleKeys=new float[]{size};p.flipped=level.random.nextBoolean();return p;
     }
+    public static FocusEffectParticle shockSpark(ClientLevel level,Vec3 point,float size,float red) {
+        var p=sapSpark(level,point,size,red,1);p.colour(red,1,1);p.alphaKeys=new float[]{.8f};return p;
+    }
     private void colour(float r,float g,float b){startRed=endRed=r;startGreen=endGreen=g;startBlue=endBlue=b;}
     private void movement(double x,double y,double z){randomX=x;randomY=y;randomZ=z;}
     private void rotation(float start,float speed){roll=oRoll=start*Mth.TWO_PI;rotationStep=Mth.TWO_PI*speed*Mth.DEG_TO_RAD;}
