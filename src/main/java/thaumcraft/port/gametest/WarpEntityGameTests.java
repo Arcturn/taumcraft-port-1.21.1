@@ -44,7 +44,9 @@ public final class WarpEntityGameTests {
         guardian.restrictTo(h.absolutePos(new BlockPos(3,2,3)),16);var tag=new CompoundTag();guardian.addAdditionalSaveData(tag);
         var loaded=WarpEntities.ELDRITCH_GUARDIAN.get().create(h.getLevel());loaded.readAdditionalSaveData(tag);
         h.assertTrue(loaded.hasRestriction()&&loaded.getRestrictCenter().equals(guardian.getRestrictCenter())&&!loaded.removeWhenFarAway(10000),"Guardian home/despawn persistence");
-        for(int i=0;i<100&&!target.hasEffect(MobEffects.WITHER);i++)guardian.performRangedAttack(target,1);
+        // Exercise both source branches explicitly: a sonic-first roll previously skipped every orb.
+        guardian.getRandom().setSeed(0L);guardian.performRangedAttack(target,1); // first float .73096776: orb
+        guardian.getRandom().setSeed(4096L);guardian.performRangedAttack(target,1); // first float .09789288: sonic
         h.assertTrue(target.hasEffect(MobEffects.WITHER)&&target.getEffect(MobEffects.WITHER).getDuration()==400,"Sonic attack missing source wither");
         var orbs=h.getLevel().getEntitiesOfClass(thaumcraft.port.warp.entity.EldritchOrb.class,guardian.getBoundingBox().inflate(3));
         h.assertTrue(!orbs.isEmpty()&&orbs.stream().allMatch(o->o.getOwner()==guardian&&o.isNoGravity()),"Orb branch missing owner or gravity-free flight");

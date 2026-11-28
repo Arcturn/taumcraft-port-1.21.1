@@ -4262,5 +4262,11 @@
   "entity.thaumcraft.eldritch_golem_orb": "Eldritch Construct Orb",
   "block.thaumcraft.taint_geyser": "Taint Geyser",
   "block.thaumcraft.taint_feature": "Swollen Taint",
-  "entity.thaumcraft.falling_taint": "Falling Taint"
+  "entity.thaumcraft.falling_taint": "Falling Taint",
+  "item.thaumcraft.void_axe": "Void Axe",
+  "item.thaumcraft.void_hoe": "Void Hoe",
+  "item.thaumcraft.crimson_robe_helm": "Crimson Cult Hood",
+  "item.thaumcraft.crimson_robe_chest": "Crimson Cult Robe",
+  "item.thaumcraft.crimson_robe_legs": "Crimson Cult Leggings",
+  "entity.thaumcraft.causality_collapser": "Causality Collapser"
 }

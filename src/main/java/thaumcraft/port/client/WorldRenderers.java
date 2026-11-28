@@ -47,7 +47,12 @@ public final class WorldRenderers {
         @Override public void render(CultistOrb e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){pose.pushPose();pose.translate(0,-.25,0);pose.mulPose(entityRenderDispatcher.cameraOrientation());billboard(pose,buffers,getTextureLocation(e),.25f,.5f,0,1,0xFF3030);pose.popPose();super.render(e,yaw,partial,pose,buffers,light);}
     }
     private static final class CultistRenderer extends HumanoidMobRenderer<Cultist,net.minecraft.client.model.HumanoidModel<Cultist>>{
-        CultistRenderer(EntityRendererProvider.Context c){super(c,new net.minecraft.client.model.HumanoidModel<>(c.bakeLayer(CULTIST_LAYER)),.5f);}
+        CultistRenderer(EntityRendererProvider.Context c){
+            super(c,new net.minecraft.client.model.HumanoidModel<>(c.bakeLayer(CULTIST_LAYER)),.5f);
+            addLayer(new net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<>(this,
+                    new net.minecraft.client.model.HumanoidModel<>(c.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
+                    new net.minecraft.client.model.HumanoidModel<>(c.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)),c.getModelManager()));
+        }
         @Override public ResourceLocation getTextureLocation(Cultist e){return WorldContent.id("textures/entity/cultist.png");}
     }
     private static final class RiftRenderer extends EntityRenderer<FluxRift>{

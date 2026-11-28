@@ -17,6 +17,17 @@
     "thaumcraft:void_chest",
     "thaumcraft:void_robe_chest",
     "thaumcraft:void_legs",
-    "thaumcraft:void_robe_legs"
+    "thaumcraft:void_robe_legs",
+    "thaumcraft:crimson_plate_helm",
+    "thaumcraft:crimson_praetor_helm",
+    "thaumcraft:crimson_robe_helm",
+    "thaumcraft:crimson_plate_chest",
+    "thaumcraft:crimson_praetor_chest",
+    "thaumcraft:crimson_robe_chest",
+    "thaumcraft:crimson_plate_legs",
+    "thaumcraft:crimson_praetor_legs",
+    "thaumcraft:crimson_robe_legs",
+    "thaumcraft:void_boots",
+    "thaumcraft:crimson_boots"
   ]
 }

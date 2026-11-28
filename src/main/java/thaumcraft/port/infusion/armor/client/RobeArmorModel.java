@@ -1,4 +1,6 @@
 package thaumcraft.port.infusion.armor.client;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
@@ -10,6 +12,12 @@ import thaumcraft.port.infusion.recipe.InfusionAugments;
 /** TC6 ModelRobe geometry and animated split cloth panels. */
 public final class RobeArmorModel extends HumanoidModel<LivingEntity> {
     public RobeArmorModel(boolean inner){super(layer(inner).bakeRoot());}
+    @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){
+        if(young){super.renderToBuffer(pose,out,light,overlay,color);return;}
+        pose.pushPose();pose.scale(1.01f,1.01f,1.01f);
+        headParts().forEach(part->part.render(pose,out,light,overlay,color));pose.popPose();
+        bodyParts().forEach(part->part.render(pose,out,light,overlay,color));
+    }
     public static LayerDefinition layer(boolean inner){
         MeshDefinition mesh=new MeshDefinition();var root=mesh.getRoot();
         var head=root.addOrReplaceChild("head",CubeListBuilder.create(),PartPose.ZERO);
@@ -53,7 +61,7 @@ public final class RobeArmorModel extends HumanoidModel<LivingEntity> {
         right_arm.addOrReplaceChild("ShoulderplateR1",CubeListBuilder.create().texOffs(56,33).addBox(-4.5f, -1.5f, -3.5f, 1, 4, 7),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.4363323f));
         right_arm.addOrReplaceChild("ShoulderplateR2",CubeListBuilder.create().texOffs(40,33).addBox(-3.5f, 1.5f, -3.5f, 1, 3, 7),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.4363323f));
         right_arm.addOrReplaceChild("ShoulderplateR3",CubeListBuilder.create().texOffs(40,33).addBox(-2.5f, 3.5f, -3.5f, 1, 3, 7),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.4363323f));
-        left_arm.addOrReplaceChild("ShoulderL",CubeListBuilder.create().texOffs(16,45).mirror().addBox(-1.5f, -2.5f, -2.5f, 5, 5, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.0f));
+        left_arm.addOrReplaceChild("ShoulderL",CubeListBuilder.create().texOffs(16,45).addBox(-1.5f, -2.5f, -2.5f, 5, 5, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.0f));
         left_arm.addOrReplaceChild("LArm1",CubeListBuilder.create().texOffs(88,39).mirror().addBox(-1.5f, 2.5f, -2.5f, 5, 7, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.0f));
         left_arm.addOrReplaceChild("LArm2",CubeListBuilder.create().texOffs(76,32).addBox(-1.0f, 5.5f, 2.5f, 4, 4, 2),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.0f));
         left_arm.addOrReplaceChild("LArm3",CubeListBuilder.create().texOffs(88,32).addBox(-0.5f, 3.5f, 2.5f, 3, 2, 1),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.0f));
@@ -64,7 +72,7 @@ public final class RobeArmorModel extends HumanoidModel<LivingEntity> {
         right_leg.addOrReplaceChild("LegpanelR4",CubeListBuilder.create().texOffs(76,38).addBox(-3.0f, 0.5f, -3.5f, 2, 3, 1),PartPose.offsetAndRotation(0,0,0,-0.4363323f, 0.0f, 0.0f));
         right_leg.addOrReplaceChild("LegpanelR5",CubeListBuilder.create().texOffs(76,42).addBox(-3.0f, 2.5f, -2.5f, 2, 3, 1),PartPose.offsetAndRotation(0,0,0,-0.4363323f, 0.0f, 0.0f));
         right_leg.addOrReplaceChild("LegpanelR6",CubeListBuilder.create().texOffs(82,38).addBox(-3.0f, 4.5f, -1.5f, 2, 3, 1),PartPose.offsetAndRotation(0,0,0,-0.4363323f, 0.0f, 0.0f));
-        right_leg.addOrReplaceChild("SidepanelR1",CubeListBuilder.create().texOffs(116,25).mirror().addBox(-2.5f, 0.5f, -2.5f, 1, 4, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.4363323f));
+        right_leg.addOrReplaceChild("SidepanelR1",CubeListBuilder.create().texOffs(116,25).addBox(-2.5f, 0.5f, -2.5f, 1, 4, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.4363323f));
         right_leg.addOrReplaceChild("SideclothR1",CubeListBuilder.create().texOffs(116,42).addBox(-2.5f, 0.5f, -2.5f, 1, 5, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.122173f));
         right_leg.addOrReplaceChild("SideclothR2",CubeListBuilder.create().texOffs(116,34).addBox(-1.5f, 5.5f, -2.5f, 1, 3, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.296706f));
         right_leg.addOrReplaceChild("SideclothR3",CubeListBuilder.create().texOffs(116,1).addBox(0.4f, 8.4f, -2.5f, 1, 3, 5),PartPose.offsetAndRotation(0,0,0,0.0f, 0.0f, 0.5235988f));

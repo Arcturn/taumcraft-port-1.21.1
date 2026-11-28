@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "thaumcraft:thaumium_sword",
-    "thaumcraft:elemental_sword"
+    "thaumcraft:elemental_sword",
+    "thaumcraft:void_sword",
+    "thaumcraft:crimson_blade"
   ]
 }

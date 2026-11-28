@@ -65,6 +65,7 @@ public final class ThaumcraftPort {
         thaumcraft.port.artifice.lamp.ArtificeLamps.register(modBus);
         thaumcraft.port.artifice.tool.ArtificeTools.register(modBus);
         thaumcraft.port.artifice.siphon.VoidSiphonContent.register(modBus);
+        thaumcraft.port.artifice.collapser.CollapserContent.register(modBus);
         thaumcraft.port.golem.GolemContent.register(modBus);
         PortContent.register(modBus);
         thaumcraft.port.research.ResearchAdvancements.register(modBus);

@@ -3134,5 +3134,62 @@
     ],
     "line": 571,
     "expression": "Original cultist equipment: copy iron counterpart and add eldritch essence and death essence."
+  },
+  {
+    "target": "thaumcraft:crimson_robe_chest",
+    "kind": "copy",
+    "source": "minecraft:leather_chestplate",
+    "operations": [
+      {
+        "op": "add",
+        "aspect": "praecantatio",
+        "amount": 5
+      },
+      {
+        "op": "add",
+        "aspect": "alienis",
+        "amount": 5
+      }
+    ],
+    "line": 563,
+    "expression": "Original cultist robes: copy leather counterpart and add magic and eldritch essence."
+  },
+  {
+    "target": "thaumcraft:crimson_robe_legs",
+    "kind": "copy",
+    "source": "minecraft:leather_leggings",
+    "operations": [
+      {
+        "op": "add",
+        "aspect": "praecantatio",
+        "amount": 5
+      },
+      {
+        "op": "add",
+        "aspect": "alienis",
+        "amount": 5
+      }
+    ],
+    "line": 566,
+    "expression": "Original cultist robes: copy leather counterpart and add magic and eldritch essence."
+  },
+  {
+    "target": "thaumcraft:crimson_robe_helm",
+    "kind": "copy",
+    "source": "minecraft:leather_helmet",
+    "operations": [
+      {
+        "op": "add",
+        "aspect": "praecantatio",
+        "amount": 5
+      },
+      {
+        "op": "add",
+        "aspect": "alienis",
+        "amount": 5
+      }
+    ],
+    "line": 569,
+    "expression": "Original cultist robes: copy leather counterpart and add magic and eldritch essence."
   }
 ]

@@ -27,18 +27,36 @@ public final class VoidTools {
     static void repair(ItemStack stack,Level level,Entity entity){
         if(!level.isClientSide&&entity instanceof LivingEntity&&entity.tickCount%20==0&&stack.isDamaged())stack.setDamageValue(stack.getDamageValue()-1);
     }
-    private static void weaken(LivingEntity victim){if(!victim.level().isClientSide)victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80));}
+    // TC6 tools sap on a player's left click, even when the subsequent hit does no damage.
+    // The sword deliberately uses hurtEnemy instead and has its own 60-tick duration.
+    private static void weaken(Player player,Entity entity){
+        if(!player.level().isClientSide&&entity instanceof LivingEntity victim
+                &&(!(victim instanceof Player)||player.getServer()!=null&&player.getServer().isPvpAllowed()))
+            victim.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,80));
+    }
     public static final class Pickaxe extends PickaxeItem implements WarpingGear {
         public Pickaxe(Properties properties){super(VOID,properties);}
         @Override public int gearWarp(ItemStack stack,Player player){return 1;}
         @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){super.inventoryTick(stack,level,entity,slot,selected);repair(stack,level,entity);}
-        @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){weaken(target);return super.hurtEnemy(stack,target,attacker);}
+        @Override public boolean onLeftClickEntity(ItemStack stack,Player player,Entity entity){weaken(player,entity);return super.onLeftClickEntity(stack,player,entity);}
     }
     public static final class Shovel extends ShovelItem implements WarpingGear {
         public Shovel(Properties properties){super(VOID,properties);}
         @Override public int gearWarp(ItemStack stack,Player player){return 1;}
         @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){super.inventoryTick(stack,level,entity,slot,selected);repair(stack,level,entity);}
-        @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){weaken(target);return super.hurtEnemy(stack,target,attacker);}
+        @Override public boolean onLeftClickEntity(ItemStack stack,Player player,Entity entity){weaken(player,entity);return super.onLeftClickEntity(stack,player,entity);}
+    }
+    public static final class Axe extends AxeItem implements WarpingGear {
+        public Axe(Properties properties){super(VOID,properties);}
+        @Override public int gearWarp(ItemStack stack,Player player){return 1;}
+        @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){super.inventoryTick(stack,level,entity,slot,selected);repair(stack,level,entity);}
+        @Override public boolean onLeftClickEntity(ItemStack stack,Player player,Entity entity){weaken(player,entity);return super.onLeftClickEntity(stack,player,entity);}
+    }
+    public static final class Hoe extends HoeItem implements WarpingGear {
+        public Hoe(Properties properties){super(VOID,properties);}
+        @Override public int gearWarp(ItemStack stack,Player player){return 1;}
+        @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){super.inventoryTick(stack,level,entity,slot,selected);repair(stack,level,entity);}
+        @Override public boolean onLeftClickEntity(ItemStack stack,Player player,Entity entity){weaken(player,entity);return super.onLeftClickEntity(stack,player,entity);}
     }
     public static final class Crusher extends DiggerItem implements WarpingGear {
         public Crusher(Properties properties){super(PRIMAL,CRUSHER_MINEABLE,properties);}

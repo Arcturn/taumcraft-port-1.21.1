@@ -4249,5 +4249,11 @@
   "entity.thaumcraft.eldritch_golem_orb": "Сфера потусторонней конструкции",
   "block.thaumcraft.taint_geyser": "Заражённый гейзер",
   "block.thaumcraft.taint_feature": "Разбухшее заражение",
-  "entity.thaumcraft.falling_taint": "Падающая заражённая корка"
+  "entity.thaumcraft.falling_taint": "Падающая заражённая корка",
+  "item.thaumcraft.void_axe": "Пустотный топор",
+  "item.thaumcraft.void_hoe": "Пустотная мотыга",
+  "item.thaumcraft.crimson_robe_helm": "Капюшон багрового культа",
+  "item.thaumcraft.crimson_robe_chest": "Мантия багрового культа",
+  "item.thaumcraft.crimson_robe_legs": "Поножи багрового культа",
+  "entity.thaumcraft.causality_collapser": "Разрушитель причинных связей"
 }

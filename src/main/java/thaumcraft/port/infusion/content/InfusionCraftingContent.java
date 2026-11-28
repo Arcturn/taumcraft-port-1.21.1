@@ -29,7 +29,7 @@ import thaumcraft.port.artifice.mirror.HandMirrorItem;
 public final class InfusionCraftingContent {
     public static final Holder<ArmorMaterial> VOID = PortContent.ARMOR_MATERIALS.register("void", () ->
             new ArmorMaterial(Map.of(ArmorItem.Type.BOOTS,3,ArmorItem.Type.LEGGINGS,6,ArmorItem.Type.CHESTPLATE,8,
-                    ArmorItem.Type.HELMET,3,ArmorItem.Type.BODY,8),10,SoundEvents.ARMOR_EQUIP_IRON,
+                    ArmorItem.Type.HELMET,3,ArmorItem.Type.BODY,8),10,SoundEvents.ARMOR_EQUIP_CHAIN,
                     InfusionCraftingContent::voidIngot,List.of(new ArmorMaterial.Layer(ResourceLocation.parse("thaumcraft:void"))),1,0));
     public static final Holder<ArmorMaterial> VOID_ROBE = PortContent.ARMOR_MATERIALS.register("void_robe", () ->
             new ArmorMaterial(Map.of(ArmorItem.Type.BOOTS,4,ArmorItem.Type.LEGGINGS,7,ArmorItem.Type.CHESTPLATE,9,
@@ -46,6 +46,10 @@ public final class InfusionCraftingContent {
             new VoidTools.Pickaxe(p.attributes(DiggerItem.createAttributes(VoidTools.VOID,1,-2.8f))));
     public static final DeferredItem<VoidTools.Shovel> VOID_SHOVEL = PortContent.ITEMS.registerItem("void_shovel", p ->
             new VoidTools.Shovel(p.attributes(DiggerItem.createAttributes(VoidTools.VOID,1.5f,-3))));
+    public static final DeferredItem<VoidTools.Axe> VOID_AXE = PortContent.ITEMS.registerItem("void_axe", p ->
+            new VoidTools.Axe(p.attributes(DiggerItem.createAttributes(VoidTools.VOID,5,-3))));
+    public static final DeferredItem<VoidTools.Hoe> VOID_HOE = PortContent.ITEMS.registerItem("void_hoe", p ->
+            new VoidTools.Hoe(p.attributes(DiggerItem.createAttributes(VoidTools.VOID,-3,0))));
     public static final DeferredItem<VoidTools.Crusher> PRIMAL_CRUSHER = PortContent.ITEMS.registerItem("primal_crusher", p ->
             new VoidTools.Crusher(p.attributes(DiggerItem.createAttributes(VoidTools.PRIMAL,3.5f,-2.8f))
                     .component(DataComponents.CUSTOM_DATA,InfusionAugments.defaults(Map.of("destructive",1,"refining",1)))));
@@ -71,7 +75,7 @@ public final class InfusionCraftingContent {
         PortContent.ITEMS.registerItem("focus_2",properties->new FocusItem(properties.stacksTo(1).rarity(Rarity.RARE),25));
         PortContent.ITEMS.registerItem("focus_3",properties->new FocusItem(properties.stacksTo(1).rarity(Rarity.RARE),50));
         PortContent.ITEMS.registerItem("hand_mirror",properties -> new HandMirrorItem(properties.stacksTo(1).rarity(Rarity.UNCOMMON)));
-        PortContent.ITEMS.registerSimpleItem("causality_collapser",new Item.Properties().stacksTo(16));
+        PortContent.ITEMS.registerItem("causality_collapser",p->new thaumcraft.port.artifice.collapser.CausalityCollapserItem(p.stacksTo(16)));
     }
     static Ingredient voidIngot(){return Ingredient.of(BuiltInRegistries.ITEM.get(ResourceLocation.parse("thaumcraft:ingot_void")));}
     private static DeferredItem<VoidArmorItem> armor(String name,ArmorItem.Type type,boolean robe){

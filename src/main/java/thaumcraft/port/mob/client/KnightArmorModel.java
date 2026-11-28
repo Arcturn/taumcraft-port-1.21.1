@@ -1,4 +1,7 @@
 package thaumcraft.port.mob.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
@@ -7,6 +10,12 @@ import net.minecraft.world.entity.LivingEntity;
 /** Original ModelKnightArmor, shared by wearable crimson plate and inhabited zombies. */
 public final class KnightArmorModel extends HumanoidModel<LivingEntity>{
     public KnightArmorModel(boolean inner){super(layer(inner).bakeRoot());}
+    @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){
+        if(young){super.renderToBuffer(pose,out,light,overlay,color);return;}
+        pose.pushPose();pose.scale(1.01f,1.01f,1.01f);
+        headParts().forEach(part->part.render(pose,out,light,overlay,color));pose.popPose();
+        bodyParts().forEach(part->part.render(pose,out,light,overlay,color));
+    }
     public static LayerDefinition layer(boolean inner){var mesh=new MeshDefinition();var root=mesh.getRoot();
         var head=root.addOrReplaceChild("head",CubeListBuilder.create(),PartPose.ZERO);
         root.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);

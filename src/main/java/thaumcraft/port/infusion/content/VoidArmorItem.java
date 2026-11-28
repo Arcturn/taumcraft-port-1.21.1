@@ -33,6 +33,9 @@ public final class VoidArmorItem extends ArmorItem implements VisDiscountGear, W
     }
     @Override public void inventoryTick(ItemStack stack,Level level,Entity entity,int slot,boolean selected){
         super.inventoryTick(stack,level,entity,slot,selected);VoidTools.repair(stack,level,entity);
+        // In 1.12 worn armor received both the inventory update and Forge's armor tick.
+        // Modern inventoryTick already includes armor; preserve the second repair only while worn.
+        if(entity instanceof Player player&&player.getItemBySlot(type.getSlot())==stack)VoidTools.repair(stack,level,entity);
     }
     @Override public InteractionResult useOn(UseOnContext context){
         if(robe&&context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.WATER_CAULDRON)){
